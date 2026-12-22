@@ -1,13 +1,46 @@
-import Image from 'next/image';
-import SectionHeading from '@/components/ui/SectionHeading';
-import {clients,testimonials} from '@/data/clients';
-export default function Clients(){return(
-<section id="clients" className="bg-navy py-20 text-white md:py-28"><div className="mx-auto max-w-6xl px-5">
-<div className="mb-12 max-w-2xl"><p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-accent"><span className="h-0.5 w-8 bg-accent"/>Trusted by</p>
-<h2 className="mt-3 text-3xl font-extrabold md:text-4xl">Companies we’ve worked with</h2></div>
-<ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">{clients.map((c,i)=>(<li key={i} className="grid h-24 place-items-center rounded-xl border border-dashed border-white/25 bg-white/5 p-3 text-center text-xs font-semibold text-slate-400">
-{c.logo?<Image src={c.logo} alt={c.name} width={120} height={60} className="max-h-14 w-auto object-contain"/>:'Client logo'}</li>))}</ul>
-<h3 className="mb-6 mt-16 text-2xl font-bold">Happy clients</h3>
-<div className="grid gap-6 md:grid-cols-3">{testimonials.map((t,i)=>(<blockquote key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-<p aria-label="5 out of 5 stars" className="text-accent">★★★★★</p><p className="mt-3 text-slate-200">“{t.quote}”</p>
-<footer className="mt-5 flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand to-teal font-bold">{t.name[0]}</span><span className="text-sm"><strong>{t.name}</strong><br/><span className="text-slate-400">{t.role}</span></span></footer></blockquote>))}</div></div></section>)}
+import Image from "next/image";
+import { clients } from "@/data/clients";
+
+export default function Clients() {
+  return (
+    <section id="clients" className="bg-navy py-20 text-white md:py-28">
+      <div className="mx-auto max-w-6xl px-5">
+        {/* Section heading */}
+        <div className="mb-14 text-center">
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-accent">
+            <span className="h-0.5 w-8 bg-accent" />
+            Trusted by
+            <span className="h-0.5 w-8 bg-accent" />
+          </p>
+
+          <h2 className="text-3xl font-extrabold md:text-4xl">
+            Organizations that trust us
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">
+            We are proud to work with organizations across different industries.
+          </p>
+        </div>
+
+        {/* Client logos */}
+        <ul className="grid grid-cols-2 items-center gap-5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+          {clients.map((client) => (
+            <li
+              key={client.name}
+              className="group flex h-40 items-center justify-center rounded-2xl bg-white px-6 py-5 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+            >
+              <Image
+                src={client.logo}
+                alt={`${client.name} logo`}
+                width={client.width}
+                height={client.height}
+                className="h-28 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

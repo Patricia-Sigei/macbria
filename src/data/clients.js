@@ -1,25 +1,32 @@
 export const clients = [
-  { name: "Client name" },
-  { name: "Client name" },
-  { name: "Client name" },
-  { name: "Client name" },
-  { name: "Client name" },
-  { name: "Client name" },
-];
-export const testimonials = [
   {
-    quote: "Great Company, delivers fast.",
-    name: "Machakos Waters",
-    role: "Company / Project",
+    name: "Mount Kenya University",
+    logo: "/images/clients/mount-kenya-university.png",
+    width: 121,
+    height: 150,
   },
   {
-    quote: "Great Company, delivers fast.",
-    name: "Client name",
-    role: "Company / Project",
+    name: "Nairobi City County",
+    logo: "/images/clients/nairobi-county.png",
+    width: 257,
+    height: 83,
   },
   {
-    quote: "Great Company, delivers fast.",
-    name: "Client name",
-    role: "Company / Project",
+    name: "Tilisi",
+    logo: "/images/clients/Tilisi.png",
+    width: 300,
+    height: 150,
+  },
+  {
+    name: "Runji & Partners",
+    logo: "/images/clients/Runji and Partners.png",
+    width: 300,
+    height: 150,
+  },
+  {
+    name: "Central Rift Valley Water Works Development Agency",
+    logo: "/images/clients/nakuru rift valley water.png",
+    width: 300,
+    height: 300,
   },
 ];
