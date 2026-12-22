@@ -9,7 +9,7 @@ export default function About() {
         {/* Left: About content */}
         <div>
           <SectionHeading
-            kicker="About Micbiria"
+            kicker="About Micbria"
             title="A partner you can build with."
           />
 
