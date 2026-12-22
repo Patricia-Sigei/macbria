@@ -3,7 +3,7 @@ import { steps } from "@/data/services";
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 bg-[#F3F5F7] py-20 md:py-28">
+    <section id="process" className="scroll-mt-24 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="mb-14 max-w-2xl">
           <SectionHeading
@@ -17,7 +17,7 @@ export default function Process() {
           {steps.map((step, index) => (
             <li
               key={step.t}
-              className="group relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#246FA8]/40 hover:shadow-lg"
+              className="group relative rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#246FA8]/40 hover:shadow-lg"
             >
               {/* Step number */}
               <div className="flex items-center justify-between">
@@ -43,7 +43,7 @@ export default function Process() {
           ))}
         </ol>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12">
           <p className="text-sm font-medium text-slate-500">
             A structured process. Dependable execution. Quality results.
           </p>
