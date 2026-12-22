@@ -5,12 +5,11 @@ export default function Process() {
   return (
     <section id="process" className="scroll-mt-24 bg-[#F3F5F7] py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        <div className="mx-auto mb-14 max-w-2xl">
+        <div className="mb-14 max-w-2xl">
           <SectionHeading
             kicker="How we work"
             title="A clear path from idea to handover"
             intro="We follow a structured approach to keep every project organized, transparent and focused on quality."
-            center
           />
         </div>
 

@@ -4,17 +4,16 @@ import { faqs } from "@/data/faqs";
 export default function FAQ() {
   return (
     <section id="faq" className="scroll-mt-24 bg-[#F3F5F7] py-20 md:py-28">
-      <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+        <div className="mb-14 max-w-2xl">
           <SectionHeading
             kicker="FAQs"
             title="Frequently asked questions"
             intro="Find answers to common questions about our services, projects and approach to working with clients."
-            center
           />
         </div>
 
-        <div className="space-y-4">
+        <div className="max-w-4xl space-y-4">
           {faqs.map((faq, index) => (
             <details
               key={faq.q}
@@ -48,7 +47,7 @@ export default function FAQ() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 max-w-4xl">
           <p className="text-sm text-slate-500">
             Still have questions?{" "}
             <a
