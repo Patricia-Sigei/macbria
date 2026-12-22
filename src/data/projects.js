@@ -1,4 +1,3 @@
-// Replace each `image` with a real photo, e.g. '/images/projects/my-road.jpg'
 export const projects = [
   {
     title: "Project name",

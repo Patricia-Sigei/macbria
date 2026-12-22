@@ -1,39 +1,66 @@
+import Image from "next/image";
 import Button from "@/components/ui/Button";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { services } from "@/data/services";
 import { waLink } from "@/lib/whatsapp";
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <div
-        aria-hidden
-        className="absolute -right-32 -top-32 h-[560px] w-[560px] rounded-full bg-brand/40 blur-3xl"
+    <section className="relative isolate flex min-h-[calc(100svh-66px)] items-center overflow-hidden bg-[#172B40] text-white">
+      {/* Background image */}
+      <Image
+        src="/images/hero/hero.png"
+        alt="Construction and engineering project"
+        fill
+        priority
+        sizes="100vw"
+        className="z-0 object-cover object-center"
       />
+
+      {/* Dark overlay for readability */}
       <div
-        aria-hidden
-        className="absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-accent/25 blur-3xl"
+        aria-hidden="true"
+        className="absolute inset-0 z-10 bg-gradient-to-r from-[#10243A]/90 via-[#172B40]/70 to-[#172B40]/35"
       />
+
+      {/* Bottom gradient */}
       <div
-        aria-hidden
-        className="absolute inset-0 opacity-[.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
+        aria-hidden="true"
+        className="absolute inset-0 z-10 bg-gradient-to-t from-[#10243A]/50 via-transparent to-transparent"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:py-28 lg:grid-cols-[1.15fr_.85fr]">
-        <div>
-          <p className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-teal">
-            Construction &amp; Engineering · Nairobi, Kenya
+
+      {/* Decorative orange accent */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 z-10 h-1 w-32 bg-[#F47736] sm:w-48"
+      />
+
+      {/* Hero content */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-6 py-24 sm:py-28 lg:px-10 lg:py-32">
+        <div className="max-w-4xl">
+          {/* Company descriptor */}
+          <p className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#F47736]" />
+            Construction &amp; Engineering
+            <span className="text-white/40">|</span>
+            Nairobi, Kenya
           </p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
-            Building excellence{" "}
-            <span className="bg-gradient-to-r from-teal via-cyan-200 to-accent bg-clip-text text-transparent">
-              &amp; quality assurance
+
+          {/* Main heading */}
+          <h1 className="mt-8 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+            Building excellence
+            <span className="mt-2 block text-[#F47736]">
+              &amp; quality assurance.
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-slate-300">
+
+          {/* Supporting text */}
+          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
             Roads, buildings, water works and earth works, backed by dependable
-            engineering consultancy. Tell us about your project and we’ll
-            respond fast.
+            engineering consultancy. We deliver practical, quality-driven
+            solutions for projects that matter.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3.5">
+
+          {/* Call to action */}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Button
               variant="wa"
               href={waLink()}
@@ -42,28 +69,19 @@ export default function Hero() {
             >
               Let's Chat
             </Button>
+
             <Button variant="ghost" href="#services">
-              Explore services
+              Explore our services
             </Button>
           </div>
-        </div>
-        <div className="rounded-3xl border border-white/15 bg-white/10 p-7 shadow-2xl backdrop-blur-md">
-          <p className="text-sm font-bold uppercase tracking-widest text-accent">
-            What we build
-          </p>
-          <ul className="mt-5 space-y-3">
-            {services.map((s, i) => (
-              <li
-                key={s.title}
-                className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-3 font-medium"
-              >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand to-teal text-sm font-bold">
-                  {i + 1}
-                </span>
-                {s.title}
-              </li>
-            ))}
-          </ul>
+
+          {/* Small brand statement */}
+          <div className="mt-14 flex items-center gap-4">
+            <span className="h-px w-12 bg-[#F47736]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              Engineering with purpose. Building with excellence.
+            </p>
+          </div>
         </div>
       </div>
     </section>
