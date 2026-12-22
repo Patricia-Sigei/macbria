@@ -9,7 +9,7 @@ module.exports = {
         accent: { DEFAULT: "#f47b3c", dark: "#e0652a" },
         teal: "#5fd4d9",
         soft: "#f3f7fb",
-        wa: "#5fd4d9",
+        wa: "#f47b3c",
         wb: "#f47b3c",
       },
       fontFamily: {
