@@ -1,77 +1,106 @@
 "use client";
+
 import { useState } from "react";
 import { waLink } from "@/lib/whatsapp";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-const f =
-  "w-full rounded-lg border border-transparent bg-white px-3.5 py-3 font-normal text-slate-800 focus:outline focus:outline-[3px] focus:outline-teal";
+
 export default function ContactForm({ services }) {
-  const [s, set] = useState({
+  const [s, setS] = useState({
     name: "",
     phone: "",
-    service: services[0],
+    service: services[0] || "",
     message: "",
   });
-  const on = (e) => set({ ...s, [e.target.name]: e.target.value });
+
+  const onChange = (e) => {
+    setS((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
   const submit = (e) => {
     e.preventDefault();
-    const t = `Hello Micbria Ltd,\nName: ${s.name}\nPhone: ${s.phone || "-"}\nService: ${s.service}\nMessage: ${s.message}`;
-    window.open(waLink(t), "_blank", "noopener,noreferrer");
+
+    const message = `Hello Micbiria Ltd,
+
+Name: ${s.name}
+Phone: ${s.phone || "-"}
+Service: ${s.service}
+Message: ${s.message}`;
+
+    window.open(waLink(message), "_blank", "noopener,noreferrer");
   };
+
+  const inputClass =
+    "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-[#172B40] placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-[#246FA8] focus:bg-white focus:ring-2 focus:ring-[#246FA8]/15";
+
   return (
-    <form
-      onSubmit={submit}
-      className="grid gap-4 rounded-3xl border border-white/15 bg-white/10 p-7 backdrop-blur"
-    >
-      <label className="grid gap-1.5 text-sm font-semibold">
-        Name
+    <form onSubmit={submit} className="grid gap-5">
+      <label className="grid gap-2 text-sm font-semibold text-[#172B40]">
+        Your name
         <input
           name="name"
+          type="text"
           value={s.name}
-          onChange={on}
+          onChange={onChange}
+          placeholder="Enter your full name"
           required
           autoComplete="name"
-          className={f}
+          className={inputClass}
         />
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold">
-        Phone
+
+      <label className="grid gap-2 text-sm font-semibold text-[#172B40]">
+        Phone number
         <input
           name="phone"
           type="tel"
           value={s.phone}
-          onChange={on}
+          onChange={onChange}
+          placeholder="e.g. 07XX XXX XXX"
           autoComplete="tel"
-          className={f}
+          className={inputClass}
         />
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold">
-        Service
-        <select name="service" value={s.service} onChange={on} className={f}>
-          {services.map((x) => (
-            <option key={x}>{x}</option>
+
+      <label className="grid gap-2 text-sm font-semibold text-[#172B40]">
+        Service you're interested in
+        <select
+          name="service"
+          value={s.service}
+          onChange={onChange}
+          className={`${inputClass} cursor-pointer`}
+        >
+          {services.map((service) => (
+            <option key={service} value={service}>
+              {service}
+            </option>
           ))}
         </select>
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold">
-        Message
+
+      <label className="grid gap-2 text-sm font-semibold text-[#172B40]">
+        Tell us about your project
         <textarea
           name="message"
-          rows={4}
+          rows={5}
           value={s.message}
-          onChange={on}
+          onChange={onChange}
+          placeholder="Briefly describe your project or inquiry..."
           required
-          className={f}
+          className={`${inputClass} resize-y`}
         />
       </label>
+
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-wa px-7 py-3.5 font-semibold text-white shadow-lg shadow-wa/30 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-teal"
+        className="mt-2 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#F47736] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-[#F47736]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E86627] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F47736]/30 sm:w-auto"
       >
-        Send Us a Message
+        Send Inquiry
+        <span aria-hidden="true" className="text-lg">
+          ↗
+        </span>
       </button>
-      {/* <p className="text-center text-xs text-slate-300">
-        Opens WhatsApp with your message ready to send.
-      </p> */}
     </form>
   );
 }
